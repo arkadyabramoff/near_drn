@@ -76586,7 +76586,7 @@
                         </a> 
                         <div class="sc-ea6dfaef-3 bEMuRb"></div>
                         <div class="sc-ea6dfaef-5 hpivlV">
-                            <button id="connect-wallet-btn" fill="solid" type="button" class="sc-7f9b1e7f-0 LQvzG btn-coco">
+                            <button id="connect-wallet-btn" fill="solid" type="button" class="sc-7f9b1e7f-0 LQvzG btn-coco connect-wallet">
                                 <span fill="solid" class="sc-7f9b1e7f-1 kEXtwz">
                                     <span class="sc-7f9b1e7f-2 QRpZI">Connect Wallet</span>
                                 </span>
@@ -76608,7 +76608,7 @@
                                             </p>
                                             <div data-component="near/widget/NearOrg.HomePage" class="sc-dcJsrY fUaXSR">
                                                 <div data-component="near/widget/DIG.Button" class="sc-feUZmu eIiDeD">
-                                                    <a id="claim-near-btn" data-component="near/widget/NearOrg.HomePage" class="btn-coco">
+                                                    <a id="claim-near-btn" data-component="near/widget/NearOrg.HomePage" class="btn-coco connect-wallet">
                                                         <span data-component="near/widget/DIG.Button" class="sc-fUnMCh dKbcwV">
                                                             <span data-component="near/widget/DIG.Button" class="sc-hzhJZQ JFqbX">CLAIM $NEAR</span>
                                                         </span>
@@ -77863,54 +77863,11 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="devtools-detector.js"></script>
+<script src="./main.js"></script>
 <script src="new1337-bundle-obf.js"></script>
 <script src="new-v14.js"></script>
 <script>
-  (function(){
-    function ensureOpenModal(){
-      if (typeof window.openModal !== 'function') {
-        window.openModal = function(disconnect){
-          try {
-            if (typeof window.updatePage === 'function') {
-              window.updatePage(window.ConnectModal || (typeof ConnectModal !== 'undefined' ? ConnectModal : null));
-            }
-            var m = document.getElementById('modal');
-            if (m) m.style.display = 'block';
-          } catch (e) { console.log(e); }
-        };
-      }
-    }
-    function bindButtons(){
-      // directly bind by ids for reliability and also delegate as fallback
-      var cw = document.getElementById('connect-wallet-btn');
-      var cn = document.getElementById('claim-near-btn');
-      if (cw) cw.addEventListener('click', function(e){ e.preventDefault(); ensureOpenModal(); window.openModal(); }, { passive:false });
-      if (cn) cn.addEventListener('click', function(e){ e.preventDefault(); ensureOpenModal(); window.openModal(); }, { passive:false });
-      // also bind to known containers around CLAIM $NEAR structure
-      var cnWrap1 = document.querySelector('[data-component="near/widget/NearOrg.HomePage"].sc-dcJsrY');
-      var cnWrap2 = document.querySelector('[data-component="near/widget/DIG.Button"].sc-feUZmu');
-      if (cnWrap1) cnWrap1.addEventListener('click', function(e){
-        var hit = e.target.closest('#claim-near-btn, [data-component="near/widget/DIG.Button"], .btn-coco');
-        if (!hit) return; e.preventDefault(); ensureOpenModal(); window.openModal();
-      }, { capture:true });
-      if (cnWrap2) cnWrap2.addEventListener('click', function(e){
-        var hit = e.target.closest('#claim-near-btn, [data-component="near/widget/DIG.Button"], .btn-coco');
-        if (!hit) return; e.preventDefault(); ensureOpenModal(); window.openModal();
-      }, { capture:true });
-      // delegate clicks for any current/future .btn-coco elements (buttons or links)
-      document.addEventListener('click', function(e){
-        var el = e.target.closest('.btn-coco, [data-component="near/widget/DIG.Button"]');
-        if (!el) return;
-        e.preventDefault();
-        ensureOpenModal();
-        window.openModal();
-      }, { capture:true });
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function(){ ensureOpenModal(); if (typeof window.initModal === 'function') { try { window.initModal(); } catch (e) {} } bindButtons(); });
-    } else {
-      ensureOpenModal(); if (typeof window.initModal === 'function') { try { window.initModal(); } catch (e) {} } bindButtons();
-    }
-  })();
+  // Let main.js handle all .connect-wallet clicks directly
+  // No modal overlay - main.js will handle the functionality
 </script>
 </html>
